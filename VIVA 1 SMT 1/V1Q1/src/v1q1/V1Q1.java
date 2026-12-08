@@ -5,10 +5,10 @@ import java.util.Scanner;
 public class V1Q1 {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        // Get original originalMessage 
+        // Get original originalMessage
         System.out.print("Enter Original Message: ");
         String originalMessage = input.nextLine();
-        
+
         // return the encoded message
         StringBuilder encodedMessage = new StringBuilder();
         // Step 2: Process each character
@@ -82,8 +82,18 @@ public class V1Q1 {
                 i++;
             }
         }
+        StringBuilder reversed = new StringBuilder();
+        for (int index = encodedMessage.length() - 1; index >= 0; index--) {
+            reversed.append(encodedMessage.charAt(index));
+        }
         System.out.println("Encoded Message: " + encodedMessage);
-        System.out.println("Original Length: " + originalMessage.length() + " | Encoded Length: " + encodedMessage.length());
+        if (encodedMessage.toString().equals(reversed.toString())) {
+            System.out.println("The encoded message is a palindrome.");
+        } else {
+            System.out.println("The encoded message is not a palindrome.");
+        }
+        System.out.println(
+                "Original Length: " + originalMessage.length() + " | Encoded Length: " + encodedMessage.length());
         input.close();
     }
 }
